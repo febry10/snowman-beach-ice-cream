@@ -15,8 +15,9 @@ droops.
 
 `main.py` (Python 3, standard library only, deterministic) writes the single
 1024x1024 entry image to `$MAKEFUN_OUTPUT_DIR/entry.png` (fallback
-`/output/entry.png`). The image is embedded in the script as base64, so no
-external files are needed at run time.
+`/output/entry.png`). The image ships alongside the script as `entry.jpg`;
+`main.py` validates it (JPEG magic bytes, 1 MiB size gate) and copies it
+byte-for-byte to the output path.
 
 ```sh
 python3 -P -s main.py
